@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1fd6f79bf9556a3ae743b552d8da14c3306105a0d39057af5978216080775cd4",
-      "source": {
-        "revision": "f8d96b91bf6bbaa0ca1f745337512e750d1560de",
-        "path": "README.md",
-        "sha256": "1895ea025a1278a3b22f0daafef88139be67c87baad2493589ecace61fa8559c",
-        "authors": [
-          "Paul Erdős",
-          "Ernst G. Straus"
-        ],
-        "locator": "Erdős and Graham (1980), Section 8, printed page 75, opening question and the example with first factor three.",
-        "prior_credit": "Erdős and Graham give an example with first factor three. Bhavik Mehta, Sharvil Kesarwani and Leandre Jack contributed finite computations recorded in OEIS A375071. Chakshu Gupta formalized the minimum length for first factor four in Formal Conjectures."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $n$, does there exist a positive integer $k$ such that the product of the $k$ consecutive integers starting at $n$ divides the product of the next $k$ integers?\n\n$$\\prod_{i=0}^{k-1}(n+i) \\mid \\prod_{i=0}^{k-1}(n+k+i)$$",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与施特劳斯的相邻等长连乘积整除问题",
           "value": "形式化明确了正整数起点、正整数长度和整除方向，为检验有限计算范围之外的证明或反例提供统一目标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1 可取 k=1。n=3、k=4 对应原书例子，计算得 360∣5040。k=1 对一般起点只在 n=1 可行。若容许 k=0，则两积均为空积 1，故须排除零长度。",
+        "correspondence": {
+          "conclusion": "对每个正整数起点，都存在一个正长度，令第一块的积整除第二块的积。否定是有某个正整数起点，其每个正长度均使该整除失败。",
+          "correspondence": "原书的两种因子在换元后分别为 n+i 和 n+k+i。两遍 `Finset.range k` 逐项取指标 0 至 k−1，`∣` 在自然数上保持原书左积整除右积的方向。",
+          "definitions": "冻结稿的起点 n 是第一因子。令 n=m+1，把旧求积指标 j 改写成 i=j−1，得到以 n 及 n+k 分别开始、各有 k 项的两个连续块。",
+          "hypotheses": "起点与共同长度均为正整数。Lean 在自然数上分别使用 1≤n 的前件和 1≤k 的合取条件。",
+          "reviewer": "site-review-kip4v8XFbJxW_KOGDgWhF-d0Fn4CHpvKcFRlYGlvHO8",
+          "scope": "只覆盖印本第 75 页开头的 E389 存在性问句。最小长度属于给定起点的后续计算，印本第 76 页以中心二项式系数表述的 E396 属于另一题。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=71 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=72",
+          "source_statement": "原书第 8 节印本第 75 页开头问对每个下标 m 是否有长度 k，使 i 从 1 到 k 的 m+i 的积整除 m+k+i 的积。作者紧接着给出原书下标 2、长度 4 的例子。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=71"
+        },
+        "dependencies": "数学对应依赖有限区间的连续整数枚举、自然数乘法与标准整除关系。文件仅导入 Mathlib 并定义闭合 `wishpool_target_prop`。固定的外部 Lean 主声明作独立陈述对照。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/389.lean#L30-L53",
+        "domains": "n 和 k 取正整数。两个求积指标分别在含零的自然数区间 0≤i<k 内取值，两积及其自然数商的存在性在自然数中解释。",
+        "evidence": {
+          "audit_sha256": "f3187452718c62919c73ec7536836c7128752b69c876d005971f97fc27cb9fd8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "941994f16f346a0db5df3f8960a6d4e5cfe98cf13c6522b56e55bc3cf92fd9c1"
+        },
+        "nonvacuity": "所有正起点都有证明义务，且每个起点必须通过非空乘积的整除检验。起点 2、长度 1 给出 2∤3，同一起点的长度 5 给出可行整除，说明成立与否确实取决于长度。",
+        "preparer": "site-publication-f8d96b91bf6bbaa0ca1f745337512e750d1560de",
+        "reviewer": "site-review-kip4v8XFbJxW_KOGDgWhF-d0Fn4CHpvKcFRlYGlvHO8",
+        "source_sha256": "1895ea025a1278a3b22f0daafef88139be67c87baad2493589ecace61fa8559c",
+        "target_digest": "1fd6f79bf9556a3ae743b552d8da14c3306105a0d39057af5978216080775cd4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ernst G. Straus"
+        ],
+        "locator": "Erdős and Graham (1980), Section 8, printed page 75, opening question and the example with first factor three.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham give an example with first factor three. Bhavik Mehta, Sharvil Kesarwani and Leandre Jack contributed finite computations recorded in OEIS A375071. Chakshu Gupta formalized the minimum length for first factor four in Formal Conjectures.",
+        "revision": "f8d96b91bf6bbaa0ca1f745337512e750d1560de",
+        "sha256": "1895ea025a1278a3b22f0daafef88139be67c87baad2493589ecace61fa8559c"
+      },
+      "state": "ready",
+      "target_digest": "1fd6f79bf9556a3ae743b552d8da14c3306105a0d39057af5978216080775cd4"
     }
   }
 }

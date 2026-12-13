@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-085841-6761-AdjacentEqualLengthProductDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1fd6f79bf9556a3ae743b552d8da14c3306105a0d39057af5978216080775cd4",
+      "source": {
+        "revision": "9d623913bcba547a88b2083a69babf2aabdded02",
+        "path": "README.md",
+        "sha256": "e1861f10bf4a8a484b6f911cd47c771648e7991a91da046a22e0cbaed7525e44",
+        "authors": [
+          "Paul Erdős",
+          "Ernst G. Straus"
+        ],
+        "locator": "Erdős and Graham (1980), Section 8, printed page 75, opening question and the example with first factor three.",
+        "prior_credit": "Erdős and Graham give an example with first factor three. Bhavik Mehta, Sharvil Kesarwani and Leandre Jack contributed finite computations recorded in OEIS A375071. Chakshu Gupta formalized the minimum length for first factor four in Formal Conjectures."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, does there exist a positive integer $k$ such that the product of the $k$ consecutive integers starting at $n$ divides the product of the next $k$ integers?\n\n$$\\prod_{i=0}^{k-1}(n+i) \\mid \\prod_{i=0}^{k-1}(n+k+i)$$",
+          "title": "Erdős and Straus’s question on divisibility of adjacent equal-length products",
+          "value": "A formal statement fixes the positive starting point, positive length and direction of divisibility. It gives proofs and counterexamples a common target beyond the range covered by computational examples."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，是否都存在正整数 $k$，使得从 $n$ 开始的连续 $k$ 个整数的乘积，整除紧随其后的 $k$ 个整数的乘积？\n\n$$\\prod_{i=0}^{k-1}(n+i) \\mid \\prod_{i=0}^{k-1}(n+k+i)$$",
+          "title": "埃尔德什与施特劳斯的相邻等长连乘积整除问题",
+          "value": "形式化明确了正整数起点、正整数长度和整除方向，为检验有限计算范围之外的证明或反例提供统一目标。"
+        }
+      }
+    }
+  }
 }

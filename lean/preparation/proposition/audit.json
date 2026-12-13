@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若把原书的惯常下标取为严格正整数，唯一新列出的起点是 n=1，并有 k=1 给出 1∣2。",
+      "clause": "en-start",
+      "conclusion": "每个正起点需要各有一个长度，使该起点的第一块乘积整除第二块乘积。",
+      "definitions": "原书的变量 m 位于第一因子之前。英文 n 是第一因子，故 n=m+1。",
+      "dependencies": "起点的重编号在正整数范围内以 m=n−1 为逆变换，且不改变第二块的位移 k。",
+      "hypotheses": "自然数 0 落在 Lean 量化的载体内，前件 1≤n 把它排除在实际证明义务之外。",
+      "nonvacuity": "起点固定在量词之外的说法会丢失全称义务。只验原书实例 n=3 所得是该义务的一个实例。",
+      "quantifiers": "全称量词先给定第一因子 n，随后才为这个起点寻找长度 k。",
+      "scope_and_credit": "印本第 75 页开头将这个全称问题归于 Erdős 与 Straus，Erdős 与 Graham 是书的署名作者。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=71",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原书 m=2 的例子在冻结题面是 n=3，原书当时未见 m≥10 的例子对应冻结起点 n≥11。",
+      "clause": "zh-start",
+      "conclusion": "允许按不同起点选择不同长度，最终整除关系仍须在每个起点成立。",
+      "definitions": "「从 n 开始」把 n 定为被乘入的首项。原书 i=1 的首项相应为 m+1。",
+      "dependencies": "对自然数 n≥1，n−1 定义了非负原书下标。把每一项的原指标减一保持两个乘积相同。",
+      "hypotheses": "中文假设称 n 为正整数。Lean 用 1≤n 表达相同限制，正起点无需其他条件才能进入命题。",
+      "nonvacuity": "取 n=2 时，长度 1 的左积为 2、右积为 3，表明确有需要检验的整除条件。",
+      "quantifiers": "中文的「每个」覆盖所有正整数起点，其辖域包含后一句对长度的存在量化。",
+      "scope_and_credit": "中文题名与来源均将提出者归为埃尔德什和施特劳斯。原书仅写 recently raised，1980 年有据可作为出版年份。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=71",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 给出的命题是 n∣n+1，等价于正整数 n 整除 1，因此只在 n=1 成立。",
+      "clause": "en-length",
+      "conclusion": "任一合格的正长度即可回答给定起点的存在性，无需求出最小长度。",
+      "definitions": "长度 k 是两块共有的因子数，在原书乘积下标 1 到 k 与冻结稿下标 0 到 k−1 中取同一个值。",
+      "dependencies": "同一 k 同时控制两个 `Finset.range k` 和第二段起点 n+k，因而强制两块等长且相邻。",
+      "hypotheses": "正长度条件与整除结论合取，要求见证 k 同时满足 1≤k 和乘积关系。",
+      "nonvacuity": "k=0 使两个有限乘积均为 1。正长度约束排除了这个对所有起点都适用的空乘积见证。",
+      "quantifiers": "存在量词位于全称量词和正起点条件内部，允许给不同的 n 选择不同的 k。",
+      "scope_and_credit": "原书为下标 m=2 给出 k=4 作为存在性实例。OEIS 的最小长度是后来研究单个起点时记录的信息。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=71 https://oeis.org/A375071/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对 n=3 可以用 k=4，得到 360∣5040。该实例的 k 无法代替其他起点所需的见证。",
+      "clause": "zh-length",
+      "conclusion": "证明冻结命题须给任意 n 建立见证。否证则须给出一个正起点并排除该起点的每个正长度。",
+      "definitions": "整数 k 在这一问中表示块长。两块各含 k 个整数，第二块接在第一块最后一项之后。",
+      "dependencies": "共同长度一经选定，两段端点分别是 n+k−1 和 n+2k−1，后续没有独立选段的量词。",
+      "hypotheses": "中文假设直接要求 k 为正整数。Lean 的 1≤k 属于存在见证的条件，即使整数积可以为 1 也仍须满足。",
+      "nonvacuity": "试算到任意固定上限仍可能漏掉更长的见证。起点 4 的第一个可行长度 207 就超过了 200。",
+      "quantifiers": "中文的「是否都存在」要求对每一个已给定的正起点分别有一个可行的共同长度。",
+      "scope_and_credit": "Gupta 的 Lean 声明判定起点 4 的最小长度为 207，涵盖这个起点的存在性及其最小性。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/389.lean#L30-L53 https://github.com/google-deepmind/formal-conjectures/commit/43b667c1b50f3c6e6bc846394411d9bec657d95f",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 k=1 时左积只有因子 n。当 n=3 且 k=4 时左积是 3×4×5×6=360。",
+      "clause": "first-product",
+      "conclusion": "固定公式左边的量是第一段所有因子的乘积，作为整除关系的除数。",
+      "definitions": "Finset.range k 包含满足 0≤i<k 的自然数，代入 n+i 后依次得到 n 到 n+k−1。",
+      "dependencies": "令原书指标 j=i+1，并令原书下标 m=n−1，则左积每项 m+j 恰等于冻结稿的 n+i。",
+      "hypotheses": "正起点保证左积每项至少为 1，正长度保证 n 自身确实出现在乘积中。",
+      "nonvacuity": "连续因子的乘积记录每个素数的总重数，故可要求右积匹配全部重数来判定整除。",
+      "quantifiers": "左积的 i 由有限乘积内部绑定。给定外层的 n 与 k 后，每个 i 按相同规则取一项。",
+      "scope_and_credit": "原书印本第 75 页第一式的左半部与两种语言展示公式的左半部对应，经同一个换元得到固定 Lean 表达式。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=71 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/389.lean#L30-L53",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度 1 时右积只有 n+1。原书例子里起点 3 和长度 4 给出右积 7×8×9×10=5040。",
+      "clause": "second-product",
+      "conclusion": "右式确定整除关系的被除数，并包含第二段的全部 k 项。",
+      "definitions": "右式把与左积相同的指标整体平移 k。取 i=0 得 n+k，取 i=k−1 得 n+2k−1。",
+      "dependencies": "换元 j=i+1 和 m=n−1 把原书的 m+k+j 变为 n+k+i，保持全部右积因子及其连续性。",
+      "hypotheses": "左右两积采用同一个正 k，所以第一块末项 n+k−1 的下一个整数就是第二块首项。",
+      "nonvacuity": "对正长度，每个右侧因子大于对应左侧因子。起点 2、长度 1 的反例说明积的大小关系不足以保证整除。",
+      "quantifiers": "右积同样只在已有长度 k 给出的有限范围内遍历 i，两个乘积各自绑定自己的指标。",
+      "scope_and_credit": "这半式覆盖原书同一问中的紧随后段。印本第 74 页的非相邻或不等长乘积研究属于另外的提问。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=71",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原书实例给出商 14。起点 1 和长度 1 给出商 2，两例都符合从第一积指向第二积的方向。",
+      "clause": "divisibility",
+      "conclusion": "需要验证第一积整除第二积，且若否证这条全称命题，则须对一个指定起点排除每一种正长度。",
+      "definitions": "对自然数积 A、B，A∣B 意为存在自然数 q 使 B=Aq。这正是中英文动词与 LaTeX 的整除符所表示的方向。",
+      "dependencies": "自然数乘积与整除使用 Mathlib 的有限积和标准自然数实例。冻结声明本身给出闭合命题的定义。",
+      "hypotheses": "两积都由正整数相乘得到，因此右积除以左积是否为整数可直接刻画这条关系。",
+      "nonvacuity": "相邻等长给出了固定候选被除数。逐个素数的重数不足即可否定一个候选长度，例如起点 2、长度 1 在素数 2 处失败。",
+      "quantifiers": "整除式是找到共同长度后必须满足的条件。真值由所有起点各自的存在性共同决定。",
+      "scope_and_credit": "有限计算和已形式化的起点 4 均支持局部存在性。固定 Formal Conjectures 主声明仍以 sorry 留空。 https://github.com/leandrejack-afk/erdos-computations/blob/d077d72bf87b90854a3b5a48f9a8108b4e16aabd/e389/README.md https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/389.lean#L30-L53",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "941994f16f346a0db5df3f8960a6d4e5cfe98cf13c6522b56e55bc3cf92fd9c1",
+  "repository": "lean4human/L4H-20261213-085841-6761-AdjacentEqualLengthProductDivisibility",
+  "reviewer_operation": "site-review-kip4v8XFbJxW_KOGDgWhF-d0Fn4CHpvKcFRlYGlvHO8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原书书名为 Old and new problems and results in combinatorial number theory，作者为 Paul Erdős 与 Ronald L. Graham，Monographies de L’Enseignement Mathématique 28（1980）。第 8 节 Diophantine Problems 印本第 75 页是 PDF 第 71 页。原书首句写 “Erdős and Straus recently raised the following question”，接着量化每个 m 与某个 k，按 j=1 到 k 写出两段乘积。recently raised 未给具体提出年份，故第一条引文的 origin.proposers 与 origin.sourceYear=1980 可按现值登记。Bloom 的第 389 题是采用第一因子起点编号的索引见证。原书称当时未见 m≥10 的实例，是对应冻结起点 n≥11 的历史观察。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=71 https://www.erdosproblems.com/389\n\n令 n=m+1、i=j−1，原书两段成为 n 至 n+k−1 及 n+k 至 n+2k−1，k 和整除方向都保持。若原书下标采用严格正整数，冻结稿额外写入的 n=1 由 1∣2 恒可解决。排除 k=0 避免空积将问题化为 1∣1。原书唯一指定的例子 m=2、k=4 对应 n=3、k=4，直接整数计算得到 360∣5040。中英文题面及假设、原书和固定 Lean 共同给出外层全称、内层正长度存在、两块定义及整除方向的完整对应。7 条引句与冻结 README 及 Target.lean 的连续原文逐字比对。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=71 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/389.lean#L30-L53\n\n管理详情 revision 3 与冻结审核坐标一致。README 的双语题名、题面与正整数假设对应同版管理内容，Target.lean 的命题对应管理详情的 leanStatement，文件 SHA-256 等于审核的 targetDigest。按指定 KaTeX 0.19.1 从实际冻结 README 抽取并严格渲染全部公式，共 16 处，每种语言 7 处行内与 1 处展示公式。两条展示公式的两个连乘下标均为 i=0、上标均为 k−1，右块平移 k，渲染输出保留整除符。Lean 比对采用固定源码的数学语义与字节摘要。\n\n公开状态核对至 2026-12-13。Erdős Problems 第 389 题仍列作未解，全文证明阐释与证明声明均为零。管理详情的第三条引文可以保留 open-as-of=2025-08-31，所引固定 YAML 的第 389 条明确将该日记为开放状态的 last_update。该 YAML 的 formalized 字段记录已有形式化陈述，固定的全称 Lean 声明仍以 sorry 作证明体。原书只给一个例子，故本站该精确问句的 targetRegistration.kind 与 form 均为 open-question。 https://www.erdosproblems.com/389 https://github.com/teorth/erdosproblems/blob/94ee21c86da70595f52f97b8e50eab170d969d01/data/problems.yaml#L7320-L7334 https://raw.githubusercontent.com/teorth/erdosproblems/main/data/problems.yaml https://www.erdosproblems.com/forum/thread/389/proof-claims https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/389.lean#L30-L53\n\nOEIS A375071 的 2026-11-26 版有下标 0 至 28 的 29 个最小长度。A375071 使用原书下标 m，条目 a(m) 对应冻结起点 m+1。OEIS 将条目创建归于 Ralf Stephan，后续增补分别标 a(10) 至 a(18) 为 Bhavik Mehta、a(19) 至 a(26) 为 Sharvil Kesarwani、a(27) 至 a(28) 为 Leandre Jack。Bloom 的较早说明另使用第一因子编号记述 Mehta 的计算范围，核对现有 metadata 时以 OEIS 所列下标说明其增补署名。 https://www.erdosproblems.com/389 https://oeis.org/A375071/internal https://oeis.org/A375071/b375071.txt\n\nKentaKitamura 公布了起点 28 至 33 的见证。Jack 在 2026 年 9 月的论坛贴及其固定报告中确认起点 28、29 的最小长度分别是 18253129921815、18253129921814，最小性来自用 Kesarwani 求解器完成的扫描。报告以素数赋值核验起点 30 至 35 的见证，并说明 34、35 的早期数值需要更正。30 至 35 的最小长度保留未证。Gupta 的上游提交将起点 4 的最小长度 207 形式化为 IsLeast，固定版本中仍有该证明体。直接整数计算也复核了起点 4 的长度 1 至 207，只有 207 符合条件。OEIS、Jack 报告及 Formal Conjectures 特例三条引文正确用作背景。 https://www.erdosproblems.com/forum/thread/389#post-8249 https://www.erdosproblems.com/forum/thread/389#post-8747 https://github.com/leandrejack-afk/erdos-computations/blob/d077d72bf87b90854a3b5a48f9a8108b4e16aabd/e389/README.md https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/389.lean#L30-L53 https://github.com/google-deepmind/formal-conjectures/commit/43b667c1b50f3c6e6bc846394411d9bec657d95f\n\n令 a=n−1、N=n+k−1，原整除式等价于 C(2N,a)∣C(2N,N)，因为第二块积与第一块积之商等于 C(2N,N)/C(2N,a)。因此目标须给每个固定 a≥0 找到 N≥a+1。Pomerance 2026 年稿定理 1.1 和 1.2 控制的是从 N+1 开始的短上升乘积或 C(N+t,t)，Sothanaphan 的 #728 书面证明也采用后者。Ford 与 Konyagin 的定理 1 处理中心二项式系数被其指标的固定次幂整除，并给出相应集合的正密度。所核结果未为每个固定 a 建立本题要求的整除式。印本第 76 页还提出 E396，其除数为以 N 结束的一段下降乘积。当前六条书目有原始来源、问题索引、有日期的开放状态及有限结果，所读来源中未发现覆盖本题全部量词的证明或反例。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=72 https://www.erdosproblems.com/396 https://math.dartmouth.edu/~carlp/binomrev2.pdf https://arxiv.org/abs/2601.07421v5 https://arxiv.org/abs/1909.03903v2",
+  "source_digest": "1895ea025a1278a3b22f0daafef88139be67c87baad2493589ecace61fa8559c",
+  "target_id": "proposition"
+}

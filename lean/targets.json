@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "1fd6f79bf9556a3ae743b552d8da14c3306105a0d39057af5978216080775cd4",
       "source": {
-        "revision": "9d623913bcba547a88b2083a69babf2aabdded02",
+        "revision": "f8d96b91bf6bbaa0ca1f745337512e750d1560de",
         "path": "README.md",
-        "sha256": "e1861f10bf4a8a484b6f911cd47c771648e7991a91da046a22e0cbaed7525e44",
+        "sha256": "1895ea025a1278a3b22f0daafef88139be67c87baad2493589ecace61fa8559c",
         "authors": [
           "Paul Erdős",
           "Ernst G. Straus"
